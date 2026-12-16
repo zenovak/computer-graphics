@@ -31,14 +31,15 @@ function createBox(
 }
 
 
-const Building = () => {
+const Building = (material = null) => {
   const group = new THREE.Group();
 
   group.add(
     createBox(
       8, 5, 6,
       0xd5dce3,
-      -9, 2.5, -5
+      -9, 2.5, -5,
+      material
     )
   );
 
@@ -67,7 +68,8 @@ const Building = () => {
         createBox(
           1.1, 1.1, 0.12,
           0x63b9d6,
-          x, y, -1.92
+          x, y, -1.92,
+          glassMaterial
         )
       );
     }
@@ -85,6 +87,56 @@ const Building = () => {
 
   return group;
 }
+
+
+
+const textureCanvas = document.createElement("canvas");
+textureCanvas.width = 512;
+textureCanvas.height = 512;
+
+const ctx = textureCanvas.getContext("2d");
+
+ctx.fillStyle = "#9b5540";
+ctx.fillRect(0, 0, 512, 512);
+
+for (let row = 0; row < 12; row++) {
+  for (let col = 0; col < 6; col++) {
+
+    const offset = row % 2 === 0 ? 0 : 42;
+
+    ctx.fillStyle =
+      row % 2 === 0 ? "#b96c50" : "#a85e45";
+
+    ctx.fillRect(
+      col * 86 + offset - 42,
+      row * 43,
+      82,
+      39
+    );
+  }
+}
+
+const brickTexture = new THREE.CanvasTexture(
+  textureCanvas
+);
+
+brickTexture.colorSpace = THREE.SRGBColorSpace;
+
+export const brickMaterial = new THREE.MeshStandardMaterial({
+  map: brickTexture,
+  roughness: 0.85
+});
+
+
+
+export const glassMaterial = new THREE.MeshPhysicalMaterial({
+  color: 0x65d8ff,
+  transparent: true,
+  opacity: 0.35,
+  roughness: 0.1,
+  transmission: 0.15
+});
+
 
 
 export default Building;

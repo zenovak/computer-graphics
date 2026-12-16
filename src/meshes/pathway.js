@@ -1,6 +1,5 @@
 import * as THREE from 'three';
 
-
 function Pathway() {
   const startPoint = new THREE.Vector3(
     -5, 0.12, 5

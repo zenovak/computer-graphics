@@ -57,7 +57,7 @@ scene.add(new THREE.Points(starGeo, new THREE.PointsMaterial({ size: 0.3, color:
 const makeMats = (color) => ({
   lambert: new THREE.MeshLambertMaterial({ color }),
   phongLow: new THREE.MeshPhongMaterial({ color, shininess: 10, specular: 0xffffff }),
-  phongHigh: new THREE.MeshPhongMaterial({ color, shininess: 150, specular: 0xffffff }),
+  phongHigh: new THREE.MeshPhongMaterial({ color, shininess: 150, specular: 0xffffff, flatShading: true }),
 });
 const shipMats = makeMats(0xcccccc);
 const moonMats = makeMats(0xcfeaff); // pale icy blue

@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { AsteriodMesh } from './meshes/aesteroid';
 import Ground from './meshes/ground';
-import Building from './meshes/building';
+import Building, { brickMaterial } from './meshes/building';
 import Pathway from './meshes/pathway';
 
 
@@ -40,7 +40,7 @@ scene.add(new THREE.AxesHelper(2));
 
 // Objects
 scene.add(Ground())
-scene.add(Building())
+scene.add(Building(brickMaterial))
 scene.add(Pathway())
 
 // Resize handling

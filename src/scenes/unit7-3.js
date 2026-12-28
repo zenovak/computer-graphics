@@ -1,5 +1,10 @@
-// Paste into the CodePen JS panel. HTML and CSS panels can stay empty.
-import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js";
+import * as THREE from 'three';
+
+const canvas = /** @type {HTMLCanvasElement} */ (document.querySelector('#c'));
+
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
 
 // ---------- Scene ----------
 const scene = new THREE.Scene();
@@ -8,11 +13,6 @@ scene.background = new THREE.Color(0xbfd9e8);
 const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.1, 200);
 camera.position.set(0, 10, 23);
 camera.lookAt(0, 1, 0);
-
-const renderer = new THREE.WebGLRenderer({ antialias: true });
-renderer.setSize(innerWidth, innerHeight);
-document.body.style.margin = "0";
-document.body.appendChild(renderer.domElement);
 
 scene.add(new THREE.HemisphereLight(0xffffff, 0x555555, 2));
 const sun = new THREE.DirectionalLight(0xffffff, 1.5);
@@ -171,11 +171,15 @@ function trainX(time, ease) {
 }
 
 // ---------- Loop ----------
-renderer.setAnimationLoop((now) => {
-  const dt = lastTime === undefined ? 0 : Math.min((now - lastTime) / 1000, 0.1);
-  lastTime = now;
+const timer = new THREE.Timer();
+timer.connect(document);
 
-  // 2a and 2b step a fixed amount per frame. 2c uses real elapsed time.
+function animate(timestamp) {
+  requestAnimationFrame(animate)
+
+  timer.update(timestamp);
+  const dt = timer.getDelta();
+
   const step = mode === 3 ? dt * Number(slider.value) : 1 / 60;
   const moving = running && !emergency;
   if (moving) t = (t + step * direction + 14) % 14;
@@ -199,10 +203,15 @@ renderer.setAnimationLoop((now) => {
     Mode 2${"abc"[mode - 1]} | time ${t.toFixed(1)} s | train x ${metro.position.x.toFixed(1)}<br>
     Space: start/stop, Up/Down: speed, R: reverse, E: emergency`;
   renderer.render(scene, camera);
-});
+}
+animate()
 
-addEventListener("resize", () => {
-  camera.aspect = innerWidth / innerHeight;
+
+function resize() {
+  const { clientWidth: w, clientHeight: h } = canvas;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
   camera.updateProjectionMatrix();
-  renderer.setSize(innerWidth, innerHeight);
-});
+}
+window.addEventListener('resize', resize);
+resize();

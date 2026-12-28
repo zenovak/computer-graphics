@@ -3,41 +3,23 @@ import * as THREE from 'three';
 const WHEEL_RADIUS = 0.5;
 const material = (color, extra = {}) => new THREE.MeshPhongMaterial({ color, ...extra });
 
-
-
-const wheelGeo = new THREE.CylinderGeometry(WHEEL_RADIUS, WHEEL_RADIUS, 0.25, 24);
-wheelGeo.rotateX(Math.PI / 2);
-const wheelMat = material(0x222222);
-const spokeMat = material(0xffffff);
-const windowMat = material(0x223344);
-const wheels = [];
-
-
-export function Train() {
-  const train = new THREE.Group();
-
-  const body = new THREE.Mesh(
-    new THREE.BoxGeometry(4, 1.5, 2),
-    new THREE.MeshPhongMaterial({ color: 0xcc3333 })
-  );
-  body.position.y = 1.25;
-  train.add(body);
-
-  // All 4 wheels share one geometry and material
-  const wheelGeo = new THREE.CylinderGeometry(WHEEL_RADIUS, WHEEL_RADIUS, 0.3, 8);
-  wheelGeo.rotateX(Math.PI / 2); // once: point the axle along Z
-  const wheelMat = new THREE.MeshPhongMaterial({ color: 0x333333, flatShading: true });
-
-  const wheels = [[-1.3, 1.1], [1.3, 1.1], [-1.3, -1.1], [1.3, -1.1]].map(([x, z]) => {
-    const wheel = new THREE.Mesh(wheelGeo, wheelMat);
-    wheel.position.set(x, WHEEL_RADIUS, z);
-    train.add(wheel);
-    return wheel;
-  });
-
-  return train;
+function box(w, h, d, mat, x, y, z) {
+  const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+  mesh.position.set(x, y, z);
+  return mesh;
 }
 
+
+
+export function Platform() {
+  const platform = new THREE.Group();
+  platform.add(box(80, 0.2, 14, material(0x8a8f8a), 0, -0.2, 0));
+  platform.add(box(80, 0.1, 0.15, material(0x444444), 0, -0.05, 1));
+  platform.add(box(80, 0.1, 0.15, material(0x444444), 0, -0.05, -1))
+  platform.add(box(20, 0.3, 2.4, material(0xd8c9a3), 0, 0.05, 3))
+
+  return platform;
+}
 
 export default function Metro() {
 

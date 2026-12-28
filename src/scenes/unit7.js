@@ -99,7 +99,7 @@ scene.add(signal);
 const trainTrack = new THREE.NumberKeyframeTrack(
   "metro.position[x]",
   [0, 4, 9, 13, 14], // start, arrive, depart, gone, loop
-  [-30, 0, 0, 30, 30]
+  [-30, 0, 0, 30, 30],
 );
 
 const green = new THREE.Color(0x00cc44).toArray();
@@ -115,6 +115,29 @@ const clip = new THREE.AnimationClip("stationStop", 14, [trainTrack, signalTrack
 const mixer = new THREE.AnimationMixer(scene);
 const action = mixer.clipAction(clip);
 action.play();
+
+// control injections
+
+addEventListener("keydown", (e) => {
+  if (e.repeat) return;               // ignore held-key repeats
+
+  switch (e.code) {
+    case "Space":                     // pause / resume
+      e.preventDefault();
+      action.paused = !action.paused;
+      break;
+    case "ArrowUp":                   // faster
+      action.timeScale = Math.min(action.timeScale + 0.25, 4);
+      break;
+    case "ArrowDown":                 // slower
+      action.timeScale = Math.max(action.timeScale - 0.25, 0.25);
+      break;
+    case "KeyR":                      // restart from t = 0
+      action.reset().play();
+      break;
+  }
+});
+
 
 // ---------- Loop ----------
 const timer = new THREE.Timer();

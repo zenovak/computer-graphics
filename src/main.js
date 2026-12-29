@@ -5,6 +5,7 @@ import { FlyControls } from 'three/addons/controls/FlyControls.js';
 import { AsteriodMesh } from './meshes/aesteroid';
 import { SpaceshipMesh } from './meshes/spaceship';
 import { CrystalMesh } from './meshes/crystal';
+import Cube from './meshes/phong-cube';
 
 const canvas = /** @type {HTMLCanvasElement} */ (document.querySelector('#c'));
 
@@ -29,7 +30,8 @@ scene.add(new THREE.AmbientLight(0xffffff, 0.5));
 
 const dirLight = new THREE.DirectionalLight(0xffffff, 10);
 const lightHelper = new THREE.DirectionalLightHelper(dirLight, 1);
-dirLight.position.set(10, 0, 0);
+dirLight.position.set(2, 3, 4);
+
 dirLight.castShadow = true;
 scene.add(dirLight);
 scene.add(lightHelper);
@@ -49,8 +51,8 @@ asteriod.castShadow = true;
 // ship.receiveShadow = true;
 // crystal.position.set(3, 0, 1);
 
-scene.add(asteriod);
-// scene.add(ship);
+// scene.add(asteriod);
+scene.add(Cube());
 // scene.add(crystal);
 
 // Resize handling
@@ -65,11 +67,11 @@ resize();
 
 // Render loop
 function animate() {
-    const delta = requestAnimationFrame(animate);
+  requestAnimationFrame(animate);
 
-    // lightHelper.update();
-    controls.update(delta * 0.001);
-    renderer.render(scene, camera);
+  lightHelper.update();
+  controls.update();
+  renderer.render(scene, camera);
 }
 
 animate();
